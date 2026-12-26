@@ -18,9 +18,11 @@
       <p class="nav-intro">Introduction</p>
       <a class="nav-intro" href="#start">Session overview</a>
       <a class="nav-intro" href="#learning-goals">Learning goals</a>
+      <a class="nav-intro" href="#substitution">Component substitution</a>
       <p class="nav-clock">Clock generation</p>
       <a class="nav-clock" href="#clock-why">Contact bounce</a>
       <a class="nav-clock" href="#clock-circuit">Debounced clock</a>
+      <a class="nav-clock" href="#logic-families">Logic families</a>
       <a class="nav-clock" href="#clock-current">Input current</a>
       <a class="nav-clock" href="#clock-sim">RC selection</a>
       <a class="nav-clock" href="#clock-use">Clock distribution</a>
@@ -38,7 +40,7 @@
       <a class="nav-sync" href="#counter-timing">Adder and register timing</a>
       <a class="nav-sync" href="#counter-demo">Counter demonstration</a>
       <a class="nav-sync" href="#counter-solution">Counter wiring</a>
-      <a class="nav-sync" href="#chip-selection">Logic-level compatibility</a>
+      <a class="nav-sync" href="#chip-selection">Adder-to-register interface</a>
       <a class="nav-sync" href="#counter-bom">Counter bill of materials</a>
       <p class="nav-ripple">Task 3 · Asynchronous counter</p>
       <a class="nav-ripple" href="#ripple-counter">Ripple (asynchronous) counter operation</a>
@@ -87,6 +89,7 @@
           <li>Build a circuit in stages, and test each stage before adding the next.</li>
           <li>Use decoupling capacitors, pull-up resistors, and a common ground correctly.</li>
           <li>Locate a fault with a multimeter, LEDs, and a known-good clock.</li>
+          <li>Choose a substitute when a part is unavailable, and identify what must change in the circuit.</li>
         </ol></div>
         <div class="panel"><h3>Digital logic concepts</h3><p>After this session, you should be able to:</p><ol class="steps">
           <li>Explain contact bounce, and generate one clock edge per press.</li>
@@ -97,6 +100,31 @@
         </ol></div>
       </div>
       <p class="note">A prototype rarely works on the first attempt. Finding out why is part of the exercise.</p>
+    </section>
+
+    <section class="slide" id="substitution" aria-labelledby="substitution-title">
+      <p class="eyebrow">Introduction</p><h2 id="substitution-title">Component substitution</h2>
+      <p class="lead">Available parts vary. Expect to mix logic families or replace a part, then identify what must change in the circuit.</p>
+      <div class="split equal">
+        <div class="panel"><h3>Check before you substitute</h3><ol class="steps">
+          <li><strong>Function.</strong> Does it do the same job, with the same clock and reset inputs?</li>
+          <li><strong>Clock edge.</strong> The 74HC74 responds to the rising edge, and the 74LS76A to the falling edge.</li>
+          <li><strong>Logic levels.</strong> An LS output needs a pull-up to drive an HC input. See <a href="#logic-families">Logic families</a>.</li>
+          <li><strong>Input current.</strong> A 74LS14 needs a different R and C from a 74HC14. See <a href="#clock-current">Input current</a>.</li>
+          <li><strong>Pinout.</strong> Read the datasheet of the exact part that you bought.</li>
+          <li><strong>Supply.</strong> 74LS parts require 4.75 to 5.25 V.</li>
+        </ol></div>
+        <div>
+          <table><thead><tr><th>Wanted</th><th>Replacement</th><th>What changes</th></tr></thead><tbody>
+            <tr><td>74HC175</td><td>Two 74HC74s</td><td>Different pins. Join the clock and CLR′ pins, and tie PRE′ to +5 V.</td></tr>
+            <tr><td>74HC283</td><td>74LS283</td><td>Same pins. Add pull-ups on the sum lines if the register is HC.</td></tr>
+            <tr><td>74HC14</td><td>74LS14</td><td>Same pins. Change R and C, and add a pull-up if it drives HC.</td></tr>
+            <tr><td>74HC14</td><td>74HC04</td><td>Same pins, but no Schmitt trigger. The debounced clock can glitch.</td></tr>
+            <tr><td>Pushbutton clock</td><td>Arduino Uno</td><td>Join the grounds and disconnect the pushbutton clock.</td></tr>
+          </tbody></table>
+          <p class="note"><strong>Example from this session:</strong> the 74HC175 was not available when the synchronous counter was built, so the prototype uses two 74HC74s. See <a href="#counter-solution">Counter wiring</a>.</p>
+        </div>
+      </div>
     </section>
 
     <section class="slide" id="clock-why" aria-labelledby="clock-why-title">
@@ -169,6 +197,30 @@
           <p class="note">On the JK board U5 also supplies D′ and K′, so only p13 is left over. See <a href="#jk-solution">JK feedback</a>. Task 2 uses only CLK, so omit the p10 to p5 jumper and tie p5 to GND.</p>
         </div>
       </div>
+    </section>
+
+    <section class="slide" id="logic-families" aria-labelledby="logic-families-title">
+      <p class="eyebrow">Clock generation · Component selection</p><h2 id="logic-families-title">Logic families</h2>
+      <p class="lead">Before connecting two chips, compare the output level of the first with the input level that the second requires.</p>
+      <table><thead><tr><th>Family at 5 V</th><th>Input LOW</th><th>Input HIGH</th><th>Output HIGH</th></tr></thead><tbody>
+        <tr><td>74LS · TTL</td><td>≤ 0.8 V</td><td>≥ 2.0 V</td><td>≥ 2.7 V guaranteed</td></tr>
+        <tr><td>74HC · CMOS</td><td>≤ 1.5 V*</td><td>≥ 3.5 V*</td><td>Close to 5 V at light load</td></tr>
+        <tr><td>74HCT · CMOS with TTL inputs</td><td>≤ 0.8 V</td><td>≥ 2.0 V</td><td>Close to 5 V at light load</td></tr>
+      </tbody></table>
+      <p class="note">*Approximate HC limits at 5 V. Check the exact device datasheet. Between the LOW and HIGH limits, the input’s interpretation is unspecified. These limits apply to ordinary inputs. Schmitt-trigger inputs use VT+ and VT−.</p>
+      <div class="split equal clock-reuse">
+        <div class="panel"><h3>Connection rule</h3><ul class="list">
+          <li><strong>LS → HC:</strong> add a 4.7 kΩ pull-up to +5 V, because 2.7 V is below the 3.5 V that HC requires.</li>
+          <li><strong>LS → LS or HCT:</strong> connect directly.</li>
+          <li><strong>HC → LS, HC or HCT:</strong> connect directly.</li>
+        </ul></div>
+        <div class="panel"><h3>In this session</h3><ul class="list">
+          <li><strong>Clock:</strong> a 74HC14 drives a 74HC74 directly. A 74LS14 in its place needs a pull-up on CLK.</li>
+          <li><strong>Task 2:</strong> the 74LS283 needs pull-ups to drive the 74HC74s. See <a href="#chip-selection">Adder-to-register interface</a>.</li>
+          <li><strong>Task 3:</strong> the 74LS14, 74LS76 and 74LS47 connect directly.</li>
+        </ul></div>
+      </div>
+      <p class="note">Sources: <a href="https://www.ti.com/lit/ds/symlink/sn74ls283.pdf" target="_blank" rel="noopener">TI SN74LS283</a>, <a href="https://assets.nexperia.com/documents/data-sheet/74HC_HCT175.pdf" target="_blank" rel="noopener">Nexperia 74HC/HCT175</a>.</p>
     </section>
 
     <section class="slide" id="clock-current" aria-labelledby="clock-current-title">
@@ -401,7 +453,8 @@ void loop() {
         <table><thead><tr><th>Qty</th><th>Part</th><th>Role</th></tr></thead><tbody>
           <tr><td>2</td><td>74HC00</td><td>Master and slave</td></tr><tr><td>1 each</td><td>74HC08, 74HC32, 74HC14</td><td>AND, OR, inversion and debounce</td></tr><tr><td>4</td><td>SPDT slide switches</td><td>Two D and two E switches for the latch stage. Reuse two for J and K.</td></tr><tr><td>1</td><td>Normally open pushbutton</td><td>Clock</td></tr><tr><td>6</td><td>100 nF capacitors</td><td>One per chip and one for debounce</td></tr><tr><td>1 each</td><td>47 kΩ, 10 µF</td><td>Clock pull-up and rail capacitor</td></tr><tr><td>2–4 pairs</td><td>LED and 1 kΩ resistor</td><td>One Q indicator per latch, optional Q′ indicators</td></tr>
         </tbody></table>
-        <div class="panel"><h3>Power and assembly</h3><p>Use a regulated 5 V supply, an 830-point breadboard, and jumper wires. On each JK chip, wire pin 14 to +5 V and pin 7 to GND, with a 100 nF capacitor across them.</p><div class="actions"><a class="button secondary" href="assets/jk-full-reference.webp" target="_blank" rel="noopener">Wiring reference sheet</a><a class="button secondary" href="assets/jk-build-guide.pdf" target="_blank" rel="noopener">Assembly slides (PDF)</a></div><p class="note">Use the final schematic here for U5 pin assignments. The PDF uses a different U5 pin assignment.</p></div>
+        <div class="panel"><h3>Power and assembly</h3><p>Use a regulated 5 V supply, an 830-point breadboard, and jumper wires. On each JK chip, wire pin 14 to +5 V and pin 7 to GND, with a 100 nF capacitor across them.</p><div class="actions"><a class="button secondary" href="assets/jk-full-reference.webp" target="_blank" rel="noopener">Wiring reference sheet</a><a class="button secondary" href="assets/jk-build-guide.pdf" target="_blank" rel="noopener">Assembly slides (PDF)</a></div><div class="guide-note"><p><strong>The PDF uses different U5 input pins.</strong> Follow the <a href="#jk-solution">JK schematic</a> or the wiring reference sheet for U5. Do not mix the two versions.</p>
+        <table><thead><tr><th>Signal into U5</th><th>This site</th><th>PDF</th></tr></thead><tbody><tr><td>D</td><td>p1</td><td>p5</td></tr><tr><td>Qm</td><td>p3</td><td>p9</td></tr><tr><td>CLK</td><td>p5</td><td>p3</td></tr><tr><td>K</td><td>p9</td><td>p1</td></tr></tbody></table></div></div>
       </div>
     </section>
 
@@ -449,19 +502,18 @@ void loop() {
           <li>Tie the unused U4 inputs p1, p3, p5, p9 and p13 to GND.</li>
           <li>The adder uses B = 0000 and CIN = 1, so each press adds 1.</li>
         </ol></div>
-        <article><h3>Two-chip circuit · 74HC283 and 74HC175</h3><a class="schematic" href="assets/counter-quad-wiring.png" target="_blank" rel="noopener"><img src="assets/counter-quad-wiring.png" loading="lazy" alt="Pin-to-pin wiring table for 74HC283 and 74HC175"><span>Open full-size wiring table</span></a><p>This circuit uses B = 0001 and CIN = 0. The 74HC175 clock input is pin 9, driven by p10 of its own 74HC14. Its active-low reset is pin 1.</p><a class="button secondary" href="assets/counter-build-guide.pdf" target="_blank" rel="noopener">Counter pinouts and assembly (PDF)</a></article>
+        <article><h3>Two-chip circuit · 74HC283 and 74HC175</h3><a class="schematic" href="assets/counter-quad-wiring.png" target="_blank" rel="noopener"><img src="assets/counter-quad-wiring.png" loading="lazy" alt="Pin-to-pin wiring table for 74HC283 and 74HC175"><span>Open full-size wiring table</span></a><p>This circuit uses B = 0001 and CIN = 0. The 74HC175 clock input is pin 9, driven by p10 of its own 74HC14. Its active-low reset is pin 1.</p><a class="button secondary" href="assets/counter-build-guide.pdf" target="_blank" rel="noopener">Counter pinouts and assembly (PDF)</a><div class="guide-note"><p><strong>The PDF covers this two-chip circuit only, not the prototype.</strong> In the PDF, U2 is a 74HC175. In the prototype schematic, U2 and U3 are 74HC74s with different pins.</p></div></article>
       </div>
     </section>
 
     <section class="slide" id="chip-selection" aria-labelledby="chip-title">
-      <p class="eyebrow">Task 2 · Chip selection</p><h2 id="chip-title">Logic-level compatibility</h2>
-      <p class="lead">Compare the adder’s guaranteed output levels with the register’s input thresholds at 5 V.</p>
-      <div class="split">
-        <div><table><thead><tr><th>Family</th><th>Input LOW</th><th>Input HIGH</th></tr></thead><tbody><tr><td>74LS · TTL</td><td>≤ 0.8 V</td><td>≥ 2.0 V</td></tr><tr><td>74HC · CMOS</td><td>≤ 1.5 V*</td><td>≥ 3.5 V*</td></tr><tr><td>74HCT · TTL inputs</td><td>≤ 0.8 V</td><td>≥ 2.0 V</td></tr></tbody></table>
-        <p class="note">*Approximate HC limits at 5 V. Check the exact device datasheet. Between LOW and HIGH limits, the input’s interpretation is unspecified.</p>
-        <p>The LS283 guarantees a HIGH of at least 2.7 V under rated conditions. That meets the HCT input threshold. HC and HCT both use CMOS outputs.</p></div>
-        <div class="panel"><h3>Direct connections</h3><ul class="list"><li>HC283 → HC175 or two HC74s</li><li>LS283 → HCT175 or two HCT74s</li></ul><h3>Mixed LS → HC prototype</h3><p>The prototype uses one 4.7 kΩ pull-up on each sum line. Verify the HIGH and LOW levels at the register D inputs. Use a rising-edge-triggered register.</p><div class="reference-links"><a href="https://www.ti.com/lit/ds/symlink/sn74ls283.pdf">LS283 datasheet</a><a href="https://assets.nexperia.com/documents/data-sheet/74HC_HCT175.pdf">HC/HCT175 datasheet</a></div></div>
+      <p class="eyebrow">Task 2 · Chip selection</p><h2 id="chip-title">Adder-to-register interface</h2>
+      <p class="lead">The adder outputs must meet the input levels of the register. The connection depends on the <a href="#logic-families">logic families</a> used.</p>
+      <div class="split equal">
+        <div class="panel"><h3>Direct connections</h3><ul class="list"><li>HC283 → HC175 or two HC74s</li><li>LS283 → HCT175 or two HCT74s</li></ul></div>
+        <div class="panel"><h3>LS283 → HC74 prototype</h3><ul class="list"><li>Fit one 4.7 kΩ pull-up to +5 V on each of the four sum lines.</li><li>Measure the D inputs: at least 3.5 V for HIGH and at most 0.8 V for LOW.</li><li>Use a rising-edge-triggered register.</li></ul></div>
       </div>
+      <div class="reference-links"><a href="https://www.ti.com/lit/ds/symlink/sn74ls283.pdf">LS283 datasheet</a><a href="https://assets.nexperia.com/documents/data-sheet/74HC_HCT175.pdf">HC/HCT175 datasheet</a></div>
     </section>
 
     <section class="slide" id="counter-bom" aria-labelledby="counter-bom-title">
@@ -707,7 +759,7 @@ void loop() {
 
     <footer class="slide-footer" aria-label="Slide controls">
       <button class="button secondary" id="prev-slide">Previous</button>
-      <div class="progress"><span id="slide-count" aria-live="polite">1 / 35</span><progress id="slide-progress" max="35" value="1" aria-label="Deck progress"></progress></div>
+      <div class="progress"><span id="slide-count" aria-live="polite">1 / 37</span><progress id="slide-progress" max="37" value="1" aria-label="Deck progress"></progress></div>
       <button class="button primary" id="next-slide">Next</button>
     </footer>
   </main>

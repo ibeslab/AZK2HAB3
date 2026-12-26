@@ -29,6 +29,6 @@ Three slides after Task 3 add a 74LS47 decoder and a common-anode display to eit
 
 ## Clock generation section
 
-Seven slides before Task 1 cover the clock for every task: why it is needed, the circuit and wiring (`assets/clean-clock.svg`), how the gate input current limits R, an interactive simulator, a table of where the clock connects in each task, the Arduino Uno alternative, and a verification table.
+Eight slides before Task 1 cover the clock for every task: why it is needed, the circuit and wiring (`assets/clean-clock.svg`), the input and output levels of the 74LS, 74HC, and 74HCT families, how the gate input current limits R, an interactive simulator, a table of where the clock connects in each task, the Arduino Uno alternative, and a verification table.
 
 The simulator lives in `clock-sim.js` and needs no libraries. It models a pull-up R, a capacitor C and a bouncing button on node N, followed by a Schmitt-trigger inverter. Thresholds are the 74HC14 values interpolated to 5 V from the datasheet's 4.5 V and 6 V columns, the 74LS14 values at 5 V, and a VCC/2 switching point for the plain inverter. The bounce pattern is random and illustrative, so measure your own switch before relying on it. The 74HC input current is ignored. The 74LS14 input is modelled as 20 kΩ to 4.4 V (typical) or 10 kΩ to 4.4 V (worst case), fitted to its datasheet currents.
