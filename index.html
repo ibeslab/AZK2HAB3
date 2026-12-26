@@ -7,44 +7,57 @@
 <title>Teknik Digital · AZK2HAB3 hands-on lab</title>
 <link rel="stylesheet" href="styles.css">
 <script src="deck.js" defer></script>
+<script src="clock-sim.js" defer></script>
 </head>
 <body>
 <div class="deck">
   <aside class="sidebar">
-    <a class="brand" href="#start"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M6 24h7V12h10v12h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Teknik Digital<small>AZK2HAB3</small></span></a>
+    <a class="brand" href="#start"><span>Teknik Digital<small>AZK2HAB3</small></span></a>
     <details class="mobile-index"><summary>Slides</summary></details>
     <nav class="index" aria-label="Slide index">
-      <a href="#start">Session overview</a>
-      <p>Task 1 · JK Flip Flop</p>
-      <a href="#jk-stage-1">D-latch assembly</a>
-      <a href="#d-latch">D-latch demonstration</a>
-      <a href="#jk-button-clock">Pushbutton clock</a>
-      <a href="#master-slave">Master–slave D flip-flop</a>
-      <a href="#jk-solution">JK feedback</a>
-      <a href="#jk-demo">JK toggle demonstration</a>
-      <a href="#jk-bom">JK bill of materials</a>
-      <p>Task 2 · Synchronous counter</p>
-      <a href="#counter">Synchronous counter operation</a>
-      <a href="#counter-timing">Adder and register timing</a>
-      <a href="#counter-demo">Counter demonstration</a>
-      <a href="#counter-solution">Counter wiring</a>
-      <a href="#chip-selection">Logic-level compatibility</a>
-      <a href="#counter-bom">Counter bill of materials</a>
-      <a href="#clocking">Clock diagnostics</a>
-      <a href="#uno-clock">Arduino Uno clock</a>
-      <p>Task 3 · Asynchronous counter</p>
-      <a href="#ripple-counter">Ripple (asynchronous) counter operation</a>
-      <a href="#ripple-demo">Ripple counter demonstration</a>
-      <a href="#ripple-wiring">Ripple counter wiring</a>
-      <a href="#ripple-bom">Ripple counter bill of materials</a>
-      <a href="#ripple-timing">Propagation delay</a>
-      <p>Resources</p>
-      <a href="#logisim">Logisim Evolution</a>
-      <a href="#bench-check">Functional verification</a>
-      <p>Appendix</p>
-      <a href="#jk-pinouts">JK IC pinouts</a>
-      <a href="#counter-pinouts">Counter IC pinouts</a>
-      <a href="#ripple-pinout">7476 pinout</a>
+      <p class="nav-intro">Introduction</p>
+      <a class="nav-intro" href="#start">Session overview</a>
+      <a class="nav-intro" href="#learning-goals">Learning goals</a>
+      <p class="nav-clock">Clock generation</p>
+      <a class="nav-clock" href="#clock-why">Contact bounce</a>
+      <a class="nav-clock" href="#clock-circuit">Debounced clock</a>
+      <a class="nav-clock" href="#clock-current">Input current</a>
+      <a class="nav-clock" href="#clock-sim">RC selection</a>
+      <a class="nav-clock" href="#clock-use">Clock distribution</a>
+      <a class="nav-clock" href="#uno-clock">Arduino Uno clock</a>
+      <a class="nav-clock" href="#clock-check">Clock verification</a>
+      <p class="nav-jk">Task 1 · JK Flip Flop</p>
+      <a class="nav-jk" href="#jk-stage-1">D-latch assembly</a>
+      <a class="nav-jk" href="#d-latch">D-latch demonstration</a>
+      <a class="nav-jk" href="#master-slave">Master–slave D flip-flop</a>
+      <a class="nav-jk" href="#jk-solution">JK feedback</a>
+      <a class="nav-jk" href="#jk-demo">JK toggle demonstration</a>
+      <a class="nav-jk" href="#jk-bom">JK bill of materials</a>
+      <p class="nav-sync">Task 2 · Synchronous counter</p>
+      <a class="nav-sync" href="#counter">Synchronous counter operation</a>
+      <a class="nav-sync" href="#counter-timing">Adder and register timing</a>
+      <a class="nav-sync" href="#counter-demo">Counter demonstration</a>
+      <a class="nav-sync" href="#counter-solution">Counter wiring</a>
+      <a class="nav-sync" href="#chip-selection">Logic-level compatibility</a>
+      <a class="nav-sync" href="#counter-bom">Counter bill of materials</a>
+      <p class="nav-ripple">Task 3 · Asynchronous counter</p>
+      <a class="nav-ripple" href="#ripple-counter">Ripple (asynchronous) counter operation</a>
+      <a class="nav-ripple" href="#ripple-demo">Ripple counter demonstration</a>
+      <a class="nav-ripple" href="#ripple-wiring">Ripple counter wiring</a>
+      <a class="nav-ripple" href="#ripple-bom">Ripple counter bill of materials</a>
+      <a class="nav-ripple" href="#ripple-timing">Propagation delay</a>
+      <p class="nav-display">7-segment display</p>
+      <a class="nav-display" href="#display-decoder">Decimal decoder</a>
+      <a class="nav-display" href="#display-wiring">Display wiring</a>
+      <a class="nav-display" href="#display-demo">Display demonstration</a>
+      <p class="nav-res">Resources</p>
+      <a class="nav-res" href="#logisim">Logisim Evolution</a>
+      <a class="nav-res" href="#bench-check">Functional verification</a>
+      <p class="nav-app">Appendix</p>
+      <a class="nav-app" href="#jk-pinouts">JK IC pinouts</a>
+      <a class="nav-app" href="#counter-pinouts">Counter IC pinouts</a>
+      <a class="nav-app" href="#ripple-pinout">7476 pinout</a>
+      <a class="nav-app" href="#decoder-pinout">7447 pinout</a>
     </nav>
     <div class="sidebar-bottom"><span>Hands-on session</span><kbd>←</kbd><kbd>→</kbd></div>
   </aside>
@@ -54,14 +67,266 @@
       <div class="cover-copy">
         <p class="eyebrow">AZK2HAB3 · Hands-on session</p>
         <h1 id="start-title">Sequential <em>logic</em></h1>
-        <p class="lead">Build the master–slave JK flip-flop in Task 1. Then choose one 4-bit counter build, either the synchronous counter in Task 2 or the ripple counter in Task 3.</p>
-        <div class="actions"><a class="button primary" href="#jk-stage-1">Start Task 1</a><a class="button secondary" href="#counter">Task 2 · Synchronous counter</a><a class="button secondary" href="#ripple-counter">Task 3 · Ripple counter</a></div>
+        <p class="lead">Build the master–slave JK flip-flop in Task 1. Then choose one 4-bit counter build, either the synchronous counter in Task 2 or the ripple counter in Task 3. Build the debounced clock first, since every task needs it.</p>
+        <div class="actions"><a class="button primary" href="#learning-goals">Learning goals</a><a class="button secondary" href="#clock-why">Clock generation</a><a class="button secondary" href="#jk-stage-1">Task 1 · JK flip-flop</a><a class="button secondary" href="#counter">Task 2 · Synchronous counter</a><a class="button secondary" href="#ripple-counter">Task 3 · Ripple counter</a></div>
       </div>
       <div class="cover-visual">
-        <div class="cover-trace" aria-hidden="true"><svg viewBox="0 0 420 180" preserveAspectRatio="none"><path d="M0 123h52V60h65v63h63V60h65v63h63V60h65v63h47" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></div>
         <a class="cover-card" href="#jk-solution"><div class="cover-card-text"><span>Task 1</span><strong>JK flip-flop</strong></div><img src="assets/jk-final.png" alt="Pin-numbered master–slave JK schematic"></a>
-        <a class="cover-card" href="#counter-solution"><div class="cover-card-text"><span>Task 2</span><strong>4-bit counter</strong></div><img src="assets/counter-prototype.png" alt="Counter schematic with an adder, two register chips, and LEDs"></a>
+        <a class="cover-card" href="#counter-solution"><div class="cover-card-text"><span>Task 2</span><strong>Synchronous counter</strong></div><img src="assets/counter-wiring.svg" alt="Counter schematic with an adder, two register chips, and LEDs"></a>
+        <a class="cover-card" href="#ripple-wiring"><div class="cover-card-text"><span>Task 3</span><strong>Ripple counter</strong></div><img src="assets/ripple-counter-wiring.webp" alt="Ripple counter schematic with a 74LS14 clock, four JK stages, and LEDs"></a>
       </div>
+    </section>
+
+    <section class="slide" id="learning-goals" aria-labelledby="learning-goals-title">
+      <p class="eyebrow">Introduction</p><h2 id="learning-goals-title">Learning goals</h2>
+      <p class="lead">This session introduces early circuit prototyping: taking a digital circuit from a schematic to a working breadboard, and finding the faults along the way.</p>
+      <div class="split equal">
+        <div class="panel"><h3>Prototyping skills</h3><p>After this session, you should be able to:</p><ol class="steps">
+          <li>Read a pin-numbered schematic and an IC pinout.</li>
+          <li>Select components from a bill of materials, and check the supply voltage and logic levels.</li>
+          <li>Build a circuit in stages, and test each stage before adding the next.</li>
+          <li>Use decoupling capacitors, pull-up resistors, and a common ground correctly.</li>
+          <li>Locate a fault with a multimeter, LEDs, and a known-good clock.</li>
+        </ol></div>
+        <div class="panel"><h3>Digital logic concepts</h3><p>After this session, you should be able to:</p><ol class="steps">
+          <li>Explain contact bounce, and generate one clock edge per press.</li>
+          <li>Distinguish a latch from an edge-triggered flip-flop.</li>
+          <li>Build a master–slave JK flip-flop from basic gates.</li>
+          <li>Compare synchronous and ripple counters.</li>
+          <li>Display a count, and state the limit of a decimal decoder.</li>
+        </ol></div>
+      </div>
+      <p class="note">A prototype rarely works on the first attempt. Finding out why is part of the exercise.</p>
+    </section>
+
+    <section class="slide" id="clock-why" aria-labelledby="clock-why-title">
+      <p class="eyebrow">Clock generation · Principle</p><h2 id="clock-why-title">Contact bounce</h2>
+      <p class="lead">A mechanical button produces several edges per press. A flip-flop requires exactly one.</p>
+      <div class="split equal clock-compare">
+        <figure class="clock-figure" data-clock-figure data-gate="hc14" data-r="10000" data-c="10e-12" data-bounce="3" data-seed="3">
+          <figcaption><strong>Button into a Schmitt inverter, no filter</strong><span data-result></span></figcaption>
+        </figure>
+        <figure class="clock-figure" data-clock-figure data-gate="hc14" data-r="47000" data-c="94e-9" data-bounce="3" data-seed="3">
+          <figcaption><strong>RC filter, then Schmitt inverter</strong><span data-result></span></figcaption>
+        </figure>
+      </div>
+      <p class="note">Both circuits see the same simulated press with 3 ms of contact bounce, from the model on <a href="#clock-sim">RC selection</a>. The Schmitt trigger alone does not help, because every bounce is a full-swing signal. <a href="https://www.ti.com/lit/ab/scea094/scea094.pdf" target="_blank" rel="noopener">TI switch-debounce reference</a></p>
+      <div class="split equal">
+        <div class="panel">
+          <h3>1 · The RC filter slows node N</h3>
+          <p>After the contact opens, N rises with time constant τ = R × C, here 47 kΩ × 94 nF ≈ 4.4 ms. N needs about 0.75 τ ≈ 3.3 ms to reach the upper threshold, so a bounce gap shorter than that never reaches it. For a 74HC14 at the datasheet’s lowest VT+ the time drops to about 0.45 τ ≈ 2.0 ms.</p>
+        </div>
+        <div class="panel">
+          <h3>2 · The Schmitt trigger gives one clean edge</h3>
+          <p>A plain inverter has one switching point, and a slow ramp with a little noise crosses it many times. A Schmitt-trigger input has two. The output falls only when N rises above VT+ and rises only when N falls below VT−, so noise inside that band does nothing.</p>
+          <p class="note">74HC14 at 4.5 V: VT+ 1.7–3.15 V, VT− 0.9–2.0 V. 74LS14 at 5 V: VT+ 1.4–1.9 V, VT− 0.5–1.0 V. Sources: <a href="https://assets.nexperia.com/documents/data-sheet/74HC_HCT14.pdf" target="_blank" rel="noopener">Nexperia 74HC14</a>, <a href="https://www.ti.com/lit/gpn/sn7414" target="_blank" rel="noopener">TI SN74LS14</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="clock-circuit" aria-labelledby="clock-circuit-title">
+      <p class="eyebrow">Clock generation · Circuit</p><h2 id="clock-circuit-title">Debounced clock</h2>
+      <a class="schematic clock-schematic" href="assets/clean-clock.svg" target="_blank" rel="noopener"><img src="assets/clean-clock.svg" alt="A 47 kilohm pull-up resistor, a 94 nanofarad capacitor and a pushbutton meet at node N. N feeds U5 pin 11 of a 74HC14. Pin 10 is CLK, high while pressed. Pin 10 feeds pin 5. Pin 6 is CLK prime, low while pressed."><span>Open full-size schematic</span></a>
+      <div class="split equal clock-build">
+        <div>
+          <table>
+            <thead><tr><th>Ref</th><th>Part</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td>U5</td><td>74HC14N · DIP-14</td><td>Schmitt-trigger inverters. A 74HC04 has no hysteresis.</td></tr>
+              <tr><td>R</td><td>47 kΩ</td><td>yellow · violet · orange</td></tr>
+              <tr><td>C</td><td>94 nF</td><td>Two 47 nF in parallel, or one 100 nF</td></tr>
+              <tr><td>C1</td><td>100 nF</td><td>Decoupling across U5 p14 and p7</td></tr>
+              <tr><td>SW</td><td>Tactile switch</td><td>Use opposite corners</td></tr>
+            </tbody>
+          </table>
+          <table>
+            <thead><tr><th>U5 pin</th><th>Connection</th></tr></thead>
+            <tbody>
+              <tr><td>14 · 7</td><td>+5 V · GND, never above 7 V</td></tr>
+              <tr><td>11</td><td>N, the input of the clock inverter</td></tr>
+              <tr><td>10</td><td><strong>CLK</strong> output, and jumper to p5</td></tr>
+              <tr><td>6</td><td><strong>CLK′</strong> output</td></tr>
+              <tr><td>1, 3, 9, 13</td><td>Unused inputs to GND. Leave outputs 2, 4, 8, 12 open.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel">
+          <h3>Assembly</h3>
+          <ol class="steps">
+            <li>With the power off, place U5. Connect p14 to +5 V, p7 to GND, and 100 nF across p14 and p7.</li>
+            <li>Tie p1, p3, p9 and p13 to GND.</li>
+            <li>Connect R from +5 V to an empty row, which is node N. Connect C and the button from N to GND. The two pins on the same side of a 4-pin tactile switch are joined inside it, so use opposite corners.</li>
+            <li>Run N to p11. Jumper p10 to p5.</li>
+            <li>Power on and measure with a multimeter.</li>
+          </ol>
+          <table>
+            <thead><tr><th>Button</th><th>N</th><th>p10 · CLK</th><th>p6 · CLK′</th></tr></thead>
+            <tbody>
+              <tr><td>Released</td><td>≈ 5 V</td><td>0 V</td><td>≈ 5 V</td></tr>
+              <tr><td>Pressed</td><td>≈ 0 V</td><td>≈ 5 V</td><td>0 V</td></tr>
+            </tbody>
+          </table>
+          <p class="note">On the JK board U5 also supplies D′ and K′, so only p13 is left over. See <a href="#jk-solution">JK feedback</a>. Task 2 uses only CLK, so omit the p10 to p5 jumper and tie p5 to GND.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="clock-current" aria-labelledby="clock-current-title">
+      <p class="eyebrow">Clock generation · Component selection</p><h2 id="clock-current-title">Input current</h2>
+      <p class="lead">The pull-up resistor sets the time constant and carries the gate’s input current.</p>
+      <table>
+        <thead><tr><th>Quantity</th><th>74HC14</th><th>74LS14</th></tr></thead>
+        <tbody>
+          <tr><td>Input current, N LOW</td><td>1 µA maximum</td><td>0.4 mA maximum, flowing <strong>out</strong> of the pin</td></tr>
+          <tr><td>Input current, N HIGH</td><td>1 µA maximum</td><td>20 µA maximum, flowing into the pin</td></tr>
+          <tr><td>N when released, R = 47 kΩ</td><td>≥ 4.95 V</td><td>≥ 4.06 V</td></tr>
+          <tr><td>Delay to VT+, 47 kΩ and 94 nF</td><td>3.3 ms typical</td><td><strong>0.6 ms typical, 0.3 ms worst case</strong></td></tr>
+          <tr><td>Delay to VT+, 4.7 kΩ and 10 µF</td><td>35 ms typical</td><td>15 ms typical, 11 ms worst case</td></tr>
+          <tr><td>10 kΩ pull-down holds an input at</td><td>≤ 0.01 V</td><td>Not a valid LOW. Use 1 kΩ, which gives ≤ 0.4 V.</td></tr>
+        </tbody>
+      </table>
+      <div class="split equal clock-reuse">
+        <div class="panel">
+          <h3>Do not swap 74HC14 for 74LS14 alone</h3>
+          <p>With N LOW, 47 kΩ supplies only 5 V ÷ 47 kΩ ≈ 0.1 mA. An LS input can add up to 0.4 mA, so the chip charges C faster than R does and most of the debounce time is lost. With 4.7 kΩ, R supplies about 1 mA and stays in control. The smaller R then needs a larger C, and the 4.7 kΩ and 10 µF in Task 3 fit both conditions.</p>
+        </div>
+        <div class="panel">
+          <h3>Limits on R</h3>
+          <ul class="list">
+            <li><strong>Too large:</strong> input current and capacitor leakage pull N down from 5 V, and N picks up noise more easily.</li>
+            <li><strong>Too small:</strong> the button carries 5 V ÷ R for as long as it is held, and C must grow to keep the delay.</li>
+            <li><strong>Resistor at the button:</strong> the pull-up and the LS input both push current through it. 100 Ω leaves N at about 0.15 V in Task 3. 470 Ω leaves up to 0.62 V, above the 0.5 V minimum VT−.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">Calculated from datasheet currents and thresholds at 5 V, not measured. Sources: <a href="https://assets.nexperia.com/documents/data-sheet/74HC_HCT14.pdf" target="_blank" rel="noopener">Nexperia 74HC14</a>, <a href="https://www.ti.com/lit/gpn/sn7414" target="_blank" rel="noopener">TI SN74LS14</a>.</p>
+    </section>
+
+    <section class="slide" id="clock-sim" aria-labelledby="clock-sim-title">
+      <p class="eyebrow">Clock generation · Simulation</p><h2 id="clock-sim-title">RC selection</h2>
+      <p class="lead">Adjust the components and observe the clock edges produced by one press.</p>
+      <div class="clock-lab" data-clock-lab>
+        <div class="clock-controls panel">
+          <div class="clock-presets" role="group" aria-label="Presets">
+            <button type="button" class="chip" data-preset="jk" aria-pressed="true">74HC14 clock</button>
+            <button type="button" class="chip" data-preset="task3" aria-pressed="false">Task 3 clock</button>
+            <button type="button" class="chip" data-preset="lsswap" aria-pressed="false">74LS14 with HC values</button>
+            <button type="button" class="chip" data-preset="fast" aria-pressed="false">Too fast</button>
+            <button type="button" class="chip" data-preset="nofilter" aria-pressed="false">No filter</button>
+            <button type="button" class="chip" data-preset="plain" aria-pressed="false">Plain inverter</button>
+          </div>
+          <div class="clock-field"><label for="cl-gate">Gate</label>
+            <select id="cl-gate"><option value="hc14">74HC14 · Schmitt trigger</option><option value="ls14">74LS14 · Schmitt trigger</option><option value="hc04">74HC04 · plain inverter</option></select></div>
+          <div class="clock-field"><label for="cl-r">Pull-up R <output id="cl-r-out" for="cl-r"></output></label>
+            <input type="range" id="cl-r" min="0" max="8" step="1" value="5"></div>
+          <div class="clock-field"><label for="cl-c">Capacitor C <output id="cl-c-out" for="cl-c"></output></label>
+            <input type="range" id="cl-c" min="0" max="11" step="1" value="4"></div>
+          <div class="clock-field"><label for="cl-rs">Series resistor at the button</label>
+            <select id="cl-rs"><option value="0">None</option><option value="100">100 Ω</option><option value="470">470 Ω</option><option value="1000">1 kΩ</option></select></div>
+          <div class="clock-field"><label for="cl-bounce">Contact bounce <output id="cl-bounce-out" for="cl-bounce"></output></label>
+            <input type="range" id="cl-bounce" min="0" max="10" step="0.5" value="3"></div>
+          <div class="clock-field"><label for="cl-noise">Noise on N <output id="cl-noise-out" for="cl-noise"></output></label>
+            <input type="range" id="cl-noise" min="0" max="0.4" step="0.05" value="0.1"></div>
+          <label class="clock-check"><input type="checkbox" id="cl-low"> Worst-case part (lowest thresholds, highest LS input current)</label>
+          <div class="actions">
+            <button type="button" class="button secondary" id="cl-reroll">New bounce pattern</button>
+            <button type="button" class="button secondary" id="cl-mc">Test 200 presses</button>
+          </div>
+        </div>
+        <div class="clock-output">
+          <div id="cl-chart" class="clock-chart"></div>
+          <p id="cl-verdict" class="clock-verdict" role="status"></p>
+          <p id="cl-mc-out" class="clock-mc" role="status"></p>
+          <dl class="clock-stats">
+            <div><dt>Time constant τ = R × C</dt><dd id="cl-tau"></dd></div>
+            <div><dt>N reaches VT+ after</dt><dd id="cl-cross"></dd></div>
+            <div><dt>Longest bounce gap</dt><dd id="cl-gap"></dd></div>
+            <div><dt>N released / pressed</dt><dd id="cl-levels"></dd></div>
+            <div><dt>Contact transitions</dt><dd id="cl-trans"></dd></div>
+            <div><dt>Clock edges (2 is clean)</dt><dd id="cl-edges"></dd></div>
+            <div><dt>CLK rises after first contact</dt><dd id="cl-rise"></dd></div>
+            <div><dt>CLK falls after the contact opens</dt><dd id="cl-fall"></dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="split equal clock-rules">
+        <div class="panel">
+          <h3>Rule of thumb</h3>
+          <p>A bounce gap that lasts longer than the time N needs to reach VT+ produces an extra edge. For a 74HC14, choose τ at least 2.2 times the longest gap you expect, so that even the lowest-threshold part is safe. For a 74LS14, use the calculated delay instead, because its <a href="#clock-current">input current</a> shortens it. A longer τ only delays the release edge. Datasheets list bounce time, and the <a href="https://forum.digikey.com/t/switch-bounce-in-mechanical-switch-and-debounce-circuit/14231" target="_blank" rel="noopener">DigiKey debounce note</a> uses 10 ms in its example.</p>
+        </div>
+        <div class="panel">
+          <h3>What the model assumes</h3>
+          <p class="note">An ideal RC with random bounce of the length you set, which is illustrative and not measured on your switch. Thresholds at 5 V are interpolated from datasheet values, and the plain inverter switches at VCC/2. The 74HC input current is ignored. The 74LS14 input is modelled as 20 kΩ to 4.4 V, which fits the datasheet’s typical 0.18 mA at VT− and 0.14 mA at VT+. The worst-case option uses 10 kΩ, which fits the 0.4 mA limit.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="clock-use" aria-labelledby="clock-use-title">
+      <p class="eyebrow">Clock generation · Integration</p><h2 id="clock-use-title">Clock distribution</h2>
+      <p class="lead">Each task has its own clock circuit. Do not share one clock between boards.</p>
+      <table>
+        <thead><tr><th>Task</th><th>Clock block</th><th>Output</th><th>Connects to</th></tr></thead>
+        <tbody>
+          <tr><td>1 · JK flip-flop</td><td>74HC14, 47 kΩ, 94 nF</td><td>CLK p10 and CLK′ p6</td><td>CLK to U2 p2 and U5 p5. CLK′ to U1 p2.</td></tr>
+          <tr><td>2 · Synchronous counter</td><td>Its own 74HC14, 47 kΩ, 94 nF</td><td>CLK p10</td><td>Register clock inputs. Two 74HC74s share one net at p3 and p11 of both chips. A 74HC175 uses p9.</td></tr>
+          <tr><td>3 · Ripple counter</td><td>74LS14, 4.7 kΩ, 10 µF with + at N</td><td>CLK′ (U3 p6)</td><td>U1 p1. The 74LS76A clocks on the falling edge, so it counts when the button is pressed.</td></tr>
+          <tr><td>Alternative</td><td>Arduino Uno</td><td>Pin D8</td><td>See <a href="#uno-clock">Arduino Uno clock</a>.</td></tr>
+        </tbody>
+      </table>
+      <div class="split equal clock-reuse">
+        <div class="panel">
+          <h3>Before you connect it</h3>
+          <ol class="steps">
+            <li>Check the clock on its own with the meter table on the <a href="#clock-circuit">circuit slide</a>.</li>
+            <li>Power the clock and its task circuit from the same +5 V and GND rails.</li>
+            <li>Connect CLK to the target only with the power off.</li>
+          </ol>
+        </div>
+        <div class="panel">
+          <h3>Pick the output by clock edge</h3>
+          <p>CLK is HIGH while the button is pressed, so it has a rising edge at the press. CLK′ is its opposite and has a falling edge at the press. Use CLK for rising-edge chips such as the 74HC74 and CLK′ for falling-edge chips such as the 74LS76A.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="uno-clock" aria-labelledby="uno-clock-title">
+      <p class="eyebrow">Clock generation · Alternative source</p><h2 id="uno-clock-title">Arduino Uno clock</h2>
+      <p class="lead">Connect the Uno GND to the target GND, and disconnect the pushbutton clock before connecting D8.</p>
+      <div class="split">
+        <div><a class="schematic" href="assets/uno-counter-clock.svg" target="_blank" rel="noopener"><img src="assets/uno-counter-clock.svg" alt="Two required jumpers: Uno D8 to counter clock and Uno GND to counter GND. The counter keeps its existing five-volt supply."><span>Open full-size Uno clock wiring</span></a>
+        <table><thead><tr><th>Target</th><th>Connect D8 to</th><th>Disconnect first</th></tr></thead><tbody><tr><td>Task 1 · JK</td><td>CLK net at U5 p5 and U2 p2</td><td>U5 p10</td></tr><tr><td>Task 2 · 74HC175 (U2)</td><td>U2 p9</td><td>74HC14 p10 (U4 in the prototype)</td></tr><tr><td>Task 2 · Two 74HC74s (U2 and U3)</td><td>Shared CLK net at p3 and p11 on both chips</td><td>74HC14 p10 (U4 in the prototype)</td></tr><tr><td>Task 3 · Ripple counter</td><td>U1 p1</td><td>U3 p6</td></tr></tbody></table></div>
+        <div class="panel"><h3>Clock pulse generation</h3><p>Power off before rewiring. Remove any temporary CLK-to-GND jumper. Keep the target board’s own 5 V supply.</p><pre><code>const int clockPin = 8;
+
+void setup() {
+  digitalWrite(clockPin, LOW);
+  pinMode(clockPin, OUTPUT);
+  delay(2000);
+}
+
+void loop() {
+  digitalWrite(clockPin, HIGH);
+  delay(10);
+  digitalWrite(clockPin, LOW);
+  delay(1990);
+}</code></pre><p class="note">D8 idles LOW and goes HIGH for 10 ms per pulse. Tasks 1 and 2 respond to the rising edge, and Task 3 to the falling edge.</p></div>
+      </div>
+    </section>
+
+    <section class="slide" id="clock-check" aria-labelledby="clock-check-title">
+      <p class="eyebrow">Clock generation · Verification</p><h2 id="clock-check-title">Clock verification</h2>
+      <p class="lead">Connect CLK through 1 kΩ and an LED to GND. The LED must light once per press and stay lit while the button is held.</p>
+      <table>
+        <thead><tr><th>Symptom</th><th>Likely cause</th><th>What to do</th></tr></thead>
+        <tbody>
+          <tr><td>N stays near 5 V when pressed</td><td>The button is not between N and GND.</td><td>With the power off, check continuity from the N row to the GND rail while pressing. Use opposite corners of the tactile switch.</td></tr>
+          <tr><td>N stays near 0 V when released</td><td>The button is always closed, the capacitor is shorted, or R is not reaching +5 V.</td><td>Move the button to opposite corners. Measure the voltage at the top of R.</td></tr>
+          <tr><td>CLK is the wrong way round</td><td>Input and output swapped.</td><td>N goes to p11. The output is p10, and p6 is the inverse.</td></tr>
+          <tr><td>One press counts two or more times</td><td>A bounce gap is longer than the delay set by R × C.</td><td>Increase R × C. 47 kΩ with 94 nF worked on our board, and 10 kΩ with 147 nF did not. Use <a href="#clock-sim">Test 200 presses</a>.</td></tr>
+          <tr><td>The count lags the press noticeably</td><td>R × C is much larger than needed.</td><td>Reduce R or C until the simulated result stays clean.</td></tr>
+          <tr><td>Chip does not respond or is hot</td><td>Supply too high or reversed.</td><td>Measure the rail before inserting any IC. A 74HC14 allows at most 7 V.</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Reference: <a href="https://forum.digikey.com/t/switch-bounce-in-mechanical-switch-and-debounce-circuit/14231" target="_blank" rel="noopener">DigiKey note on switch bounce</a>.</p>
     </section>
 
     <section class="slide" id="jk-stage-1" aria-labelledby="stage-1-title">
@@ -92,16 +357,6 @@
       </div>
     </section>
 
-    <section class="slide" id="jk-button-clock" aria-labelledby="button-clock-title">
-      <p class="eyebrow">Task 1 · Pushbutton clock</p><h2 id="button-clock-title">Pushbutton debounce</h2>
-      <a class="schematic clock-schematic" href="assets/jk-button-clock.svg" target="_blank" rel="noopener"><img src="assets/jk-button-clock.svg" alt="RC low-pass filter network generate a slow-rising voltage at N. Schmitt inverter U5 pins 11 and 10 generate CLK. U5 pins 5 and 6 generate complementary CLK prime. Timing traces show all four signals."><span>Open full-size circuit and timing diagram</span></a>
-      <div class="split equal clock-explanation">
-        <div><h3>RC low-pass filter</h3><p>Pressing the button pulls node N LOW. On release, the 100 nF capacitor charges through the 47 kΩ pull-up, slowing the rise at N and filtering brief contact bounce.</p></div>
-        <div><h3>Schmitt trigger and complementary clock</h3><p>The first Schmitt-trigger inverter converts the analog transition at N to a digital edge. <strong>CLK rises on a button press</strong>. The second inverter generates <strong>CLK′</strong> for the master latch.</p></div>
-      </div>
-      <p class="note">The timing diagram is illustrative. Verify one clean rising edge per press at the receiving latch. <a href="https://www.ti.com/lit/ab/scea094/scea094.pdf">TI switch-debounce reference</a></p>
-    </section>
-
     <section class="slide" id="master-slave" aria-labelledby="ms-title">
       <p class="eyebrow">Task 1 · Stage 2 verification</p><h2 id="ms-title">Master–slave D flip-flop</h2>
       <p class="lead">Retain the D1 input switch. Replace the slave’s D input switch with the master output <strong>Qm</strong> and drive the latch enables with complementary clock signals.</p>
@@ -114,7 +369,7 @@
         </div>
         <div class="panel">
           <h3>D flip-flop verification</h3><ol class="steps"><li>With the button released, change D1. Verify that the master follows D1 and the slave retains its state.</li><li>Press the clock button and verify that the slave stores the master output.</li><li>Change D1 with the button held down. Verify that the slave retains its state until the next press.</li></ol>
-          <p>See the <a href="#jk-button-clock">pushbutton clock diagram</a> for U5 p11, p10, p5, and p6.</p>
+          <p>See the <a href="#clock-circuit">debounced clock</a> for U5 p11, p10, p5, and p6.</p>
         </div>
       </div>
     </section>
@@ -185,9 +440,16 @@
 
     <section class="slide" id="counter-solution" aria-labelledby="counter-wiring-title">
       <p class="eyebrow">Task 2 · Wiring solutions</p><h2 id="counter-wiring-title">Counter wiring</h2>
+      <h3>Prototype · 74LS283, two 74HC74s and a 74HC14 clock</h3>
+      <a class="schematic" href="assets/counter-wiring.pdf" target="_blank" rel="noopener"><img src="assets/counter-wiring.svg" loading="lazy" alt="Complete pin-numbered counter schematic. A 74HC14 with a 47 kilohm resistor, 94 nanofarad capacitor and pushbutton drives the clock pins of two 74HC74s. A 74LS283 adder feeds their D inputs through four pulled-up sum lines. Four Q outputs drive LEDs."><span>Open the full-size schematic (PDF)</span></a>
       <div class="split equal">
-        <article><h3>Prototype · 74LS283 and two 74HC74s</h3><a class="schematic" href="assets/counter-prototype.png" target="_blank" rel="noopener"><img src="assets/counter-prototype.png" loading="lazy" alt="LS283 and two HC74s, with four pull-ups and separate output LEDs"><span>Open full-size prototype schematic</span></a><p>The prototype uses B = 0000 and CIN = 1. To use the Arduino Uno clock, disconnect the JK clock and connect D8 to the shared CLK net.</p></article>
-        <article><h3>Two-chip circuit · 74HC283 and 74HC175</h3><a class="schematic" href="assets/counter-quad-wiring.png" target="_blank" rel="noopener"><img src="assets/counter-quad-wiring.png" loading="lazy" alt="Pin-to-pin wiring table for 74HC283 and 74HC175"><span>Open full-size wiring table</span></a><p>This circuit uses B = 0001 and CIN = 0. The 74HC175 has a shared clock input at pin 9 and an active-low reset at pin 1.</p><a class="button secondary" href="assets/counter-build-guide.pdf" target="_blank" rel="noopener">Counter pinouts and assembly (PDF)</a></article>
+        <div class="panel"><h3>Clock and count</h3><ol class="steps">
+          <li>Build the clock on this board with its own 74HC14 (U4). N goes to U4 p11, and U4 p10 drives CLK.</li>
+          <li>Connect CLK to p3 and p11 of both U2 and U3.</li>
+          <li>Tie the unused U4 inputs p1, p3, p5, p9 and p13 to GND.</li>
+          <li>The adder uses B = 0000 and CIN = 1, so each press adds 1.</li>
+        </ol></div>
+        <article><h3>Two-chip circuit · 74HC283 and 74HC175</h3><a class="schematic" href="assets/counter-quad-wiring.png" target="_blank" rel="noopener"><img src="assets/counter-quad-wiring.png" loading="lazy" alt="Pin-to-pin wiring table for 74HC283 and 74HC175"><span>Open full-size wiring table</span></a><p>This circuit uses B = 0001 and CIN = 0. The 74HC175 clock input is pin 9, driven by p10 of its own 74HC14. Its active-low reset is pin 1.</p><a class="button secondary" href="assets/counter-build-guide.pdf" target="_blank" rel="noopener">Counter pinouts and assembly (PDF)</a></article>
       </div>
     </section>
 
@@ -206,40 +468,16 @@
       <p class="eyebrow">Task 2 · BOM</p><h2 id="counter-bom-title">Counter bill of materials</h2>
       <div class="split">
         <table><thead><tr><th>Qty</th><th>Part</th><th>Role</th></tr></thead><tbody>
-          <tr><td>1 each</td><td>74HC283, 74HC175</td><td>4-bit adder and register</td></tr><tr><td>4 pairs</td><td>LED and 1 kΩ resistor</td><td>Count bits. A fifth pair can show carry-out.</td></tr><tr><td>1 each</td><td>Pushbutton, 10 kΩ</td><td>Active-low reset and its pull-up</td></tr><tr><td>2</td><td>100 nF capacitors</td><td>Decoupling at the adder and register</td></tr><tr><td>1</td><td>5 V Uno or separate clock circuit</td><td>One shared clock for all four bits</td></tr>
+          <tr><td>1 each</td><td>74HC283, 74HC175</td><td>4-bit adder and register</td></tr>
+          <tr><td>1</td><td>74HC14</td><td>Clock circuit for this board</td></tr>
+          <tr><td>1</td><td>47 kΩ resistor</td><td>Clock pull-up</td></tr>
+          <tr><td>2</td><td>47 nF capacitors</td><td>In parallel for the clock RC, 94 nF</td></tr>
+          <tr><td>2</td><td>Tactile pushbuttons</td><td>Clock and reset</td></tr>
+          <tr><td>1</td><td>10 kΩ resistor</td><td>Reset pull-up</td></tr>
+          <tr><td>4 pairs</td><td>LED and 1 kΩ resistor</td><td>Count bits. A fifth pair can show carry-out.</td></tr>
+          <tr><td>3</td><td>100 nF capacitors</td><td>Decoupling, one at each IC</td></tr>
         </tbody></table>
-        <div class="panel"><h3>Pushbutton clock components</h3><p>Add a 74HC14, a pushbutton, a 47 kΩ pull-up, and two more 100 nF capacitors (one for the RC input and one for chip decoupling).</p><h3>Prototype components</h3><p>Use the LS283, two HC74s, three chip decoupling capacitors, and four 4.7 kΩ sum pull-ups shown in that diagram.</p><p class="note">Both builds use a 5 V supply, breadboard, jumper wires, and a shared ground with the clock source.</p></div>
-      </div>
-    </section>
-
-    <section class="slide" id="clocking" aria-labelledby="clocking-title">
-      <p class="eyebrow">Bench troubleshooting</p><h2 id="clocking-title">Clock diagnostics</h2>
-      <div class="split equal">
-        <div><p class="lead">The JK operated correctly in isolation. The counter exhibited counting errors with the shared clock and counted reliably with a separate Arduino Uno clock.</p><ol class="steps"><li><strong>Isolate.</strong> Disconnect the clock driver before tying the counter CLK to local GND. Reset and verify that the LEDs hold 0000.</li><li><strong>Probe.</strong> Compare the driver output with CLK at the receiving register. Look for one rising edge per pulse and check the ground return.</li><li><strong>Check data and reset.</strong> If CLK is clean, check that D reads 0001 after reset, that CLR′ is high when released, and that PRE′ is high on a 74HC74.</li></ol><p class="note">The cause of the shared-clock errors remains unconfirmed. Inspect contact bounce, jumper continuity, and the ground connection.</p></div>
-        <div class="panel"><h3>Independent clock test</h3><p>Use Arduino Uno pin D8 to test the counter independently of the JK board.</p><div class="actions"><a class="button secondary" href="#uno-clock">Arduino Uno wiring and sketch</a></div></div>
-      </div>
-    </section>
-
-    <section class="slide" id="uno-clock" aria-labelledby="uno-clock-title">
-      <p class="eyebrow">Task 2 · Uno clock</p><h2 id="uno-clock-title">Arduino Uno clock wiring</h2>
-      <p class="lead"><strong>Arduino Uno GND must be connected to the counter GND rail.</strong> The register requires the same 0 V reference to interpret the clock voltage at D8.</p>
-      <div class="split">
-        <div><a class="schematic" href="assets/uno-counter-clock.svg" target="_blank" rel="noopener"><img src="assets/uno-counter-clock.svg" alt="Two required jumpers: Uno D8 to counter clock and Uno GND to counter GND. The counter keeps its existing five-volt supply."><span>Open full-size Uno clock wiring</span></a>
-        <table><thead><tr><th>Register</th><th>Register clock input</th></tr></thead><tbody><tr><td>74HC175 (U2)</td><td>U2 p9</td></tr><tr><td>Two 74HC74s (U2 and U3)</td><td>Shared CLK net at p3 and p11 on both chips</td></tr></tbody></table></div>
-        <div class="panel"><h3>Clock pulse generation</h3><p>Power off before rewiring. Remove the JK clock jumper and any temporary CLK-to-GND jumper. Keep the counter’s 5 V supply.</p><pre><code>const int clockPin = 8;
-
-void setup() {
-  digitalWrite(clockPin, LOW);
-  pinMode(clockPin, OUTPUT);
-  delay(2000);
-}
-
-void loop() {
-  digitalWrite(clockPin, HIGH);
-  delay(10);
-  digitalWrite(clockPin, LOW);
-  delay(1990);
-}</code></pre><p class="note">D8 idles LOW and goes HIGH for 10 ms per pulse.</p></div>
+        <div class="panel"><h3>Prototype substitutions</h3><ul class="list"><li>Replace the 74HC283 with a 74LS283.</li><li>Replace the 74HC175 with two 74HC74s.</li><li>Add four 4.7 kΩ pull-ups on the sum lines.</li><li>Use four 100 nF decoupling capacitors in total.</li></ul><p class="note">Both builds need a regulated 5 V supply, a breadboard and jumper wires. An <a href="#uno-clock">Arduino Uno clock</a> can replace the 74HC14 circuit.</p></div>
       </div>
     </section>
 
@@ -341,6 +579,47 @@ void loop() {
       <p class="note"><a href="https://www.allaboutcircuits.com/textbook/digital/chpt-11/asynchronous-counters/">Reference on ripple-counter timing</a></p>
     </section>
 
+    <section class="slide" id="display-decoder" aria-labelledby="display-decoder-title">
+      <p class="eyebrow">7-segment display · Principle</p><h2 id="display-decoder-title">Decimal decoder</h2>
+      <p class="lead">A 74LS47 converts the 4-bit count into the seven segment signals of a common-anode display.</p>
+      <p class="display-limit"><strong>Decimal only: the display is correct from 0 to 9.</strong> The counters continue to 15. From 10 to 14 the display shows shapes that are not digits, and at 15 it is blank.</p>
+      <a class="schematic" href="assets/seven-segment-codes.svg" target="_blank" rel="noopener"><img src="assets/seven-segment-codes.svg" alt="74LS47 display for each count. Counts 0 to 9 show the correct digit. Counts 10 to 14 show shapes that are not digits. Count 15 is blank."><span>Open full-size chart</span></a>
+      <p class="note">This is normal 74LS47 behavior, not a wiring fault. The counter LEDs still show the correct binary value from 0000 to 1111. Source: <a href="https://www.ti.com/product/SN74LS47" target="_blank" rel="noopener">TI SN74LS47</a>.</p>
+    </section>
+
+    <section class="slide" id="display-wiring" aria-labelledby="display-wiring-title">
+      <p class="eyebrow">7-segment display · Wiring</p><h2 id="display-wiring-title">Display wiring</h2>
+      <p class="lead">Connect Q0–Q3 from the ripple counter in Task 3 or the synchronous counter in Task 2. The decoder circuit is the same for both.</p>
+      <a class="schematic" href="assets/seven-segment-wiring.pdf" target="_blank" rel="noopener"><img src="assets/seven-segment-wiring.svg" loading="lazy" alt="Counter outputs Q0 to Q3 drive 74LS47 pins 7, 1, 2 and 6. Pins 3, 4 and 5 are tied to five volts. Outputs on pins 13, 12, 11, 10, 9, 15 and 14 drive segments a to g through 220 ohm resistors. The display common anode connects to five volts."><span>Open the full-size schematic (PDF)</span></a>
+      <div class="split equal">
+        <table><thead><tr><th>Qty</th><th>Part</th><th>Role</th></tr></thead><tbody>
+          <tr><td>1</td><td>74LS47</td><td>BCD to 7-segment decoder</td></tr>
+          <tr><td>1</td><td>Common-anode 7-segment display</td><td>One decimal digit</td></tr>
+          <tr><td>7</td><td>220 Ω resistors</td><td>One for each segment</td></tr>
+          <tr><td>1</td><td>100 nF capacitor</td><td>Decoupling at p16 and p8</td></tr>
+        </tbody></table>
+        <div class="panel"><h3>Assembly</h3><ol class="steps">
+          <li>With the power off, connect p16, p3, p4 and p5 to +5 V, and p8 to GND.</li>
+          <li>Connect Q0, Q1, Q2 and Q3 to p7, p1, p2 and p6. These pins are not in numerical order.</li>
+          <li>Connect each output to its segment through its own 220 Ω resistor.</li>
+          <li>Connect the common anode to +5 V. Join the decoder and counter grounds.</li>
+          <li>To test all segments, move p3 from +5 V to GND. The display must show 8.</li>
+        </ol></div>
+      </div>
+    </section>
+
+    <section class="slide" id="display-demo" aria-labelledby="display-demo-title">
+      <p class="eyebrow">7-segment display · Demo</p><h2 id="display-demo-title">Display demonstration</h2>
+      <div class="media-grid">
+        <div class="video-frame"><video controls playsinline preload="none" aria-label="Ripple counter driving a 7-segment display" src="https://www.dropbox.com/scl/fi/qeb5moh6cog08gejm66yo/ripple-counter-7-segment.mp4?rlkey=luyqj47eweb2hnbgk2np1ps2o&amp;st=pqxcidm9&amp;raw=1"></video><div class="video-links"><a href="https://www.dropbox.com/scl/fi/qeb5moh6cog08gejm66yo/ripple-counter-7-segment.mp4?rlkey=luyqj47eweb2hnbgk2np1ps2o&amp;st=pqxcidm9&amp;dl=0" target="_blank" rel="noopener">Open in Dropbox</a></div></div>
+        <div class="media-copy">
+          <p class="lead">The ripple counter from Task 3 drives the display.</p>
+          <ol class="steps"><li>Verify each digit from 0 to 9 against the counter LEDs.</li><li>Continue past 9 and compare the display with the <a href="#display-decoder">decoder chart</a>.</li><li>Verify that the display returns to 0 after 15.</li></ol>
+          <p class="display-limit"><strong>Read the display only from 0 to 9.</strong> Use the LEDs for 10 to 15.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="slide" id="logisim" aria-labelledby="logisim-title">
       <p class="eyebrow">Simulation · Logisim Evolution</p><h2 id="logisim-title">Sequential circuit simulation</h2>
       <p class="lead">The supplied project includes basic memory, SR and D latches, and a JK flip-flop.</p>
@@ -403,9 +682,32 @@ void loop() {
       </div>
     </section>
 
+    <section class="slide" id="decoder-pinout" aria-labelledby="decoder-pinout-title">
+      <p class="eyebrow">Appendix · 7-segment display</p><h2 id="decoder-pinout-title">7447 pinout</h2>
+      <p class="lead">The 74LS47 is a 16-pin package with VCC at pin 16 and GND at pin 8.</p>
+      <div class="split equal">
+        <figure class="pinout pinout-tall">
+          <a href="assets/pinout-7447.webp" target="_blank" rel="noopener"><img src="assets/pinout-7447.webp" loading="lazy" width="518" height="592" alt="7447 DIP top view. Left side, pins 1 to 8: B, C, LT, RBO, RBI, D, A, GND. Right side, pins 16 to 9: VCC, f, g, a, b, c, d, e."></a>
+          <figcaption><strong>74LS47 · U5</strong><span>BCD to 7-segment decoder with active-low outputs. Pin 4 is BI′/RBO′. The illustration labels it RBO.</span></figcaption>
+        </figure>
+        <div>
+          <table>
+            <thead><tr><th>Signal</th><th>Pins</th><th>Connect to</th></tr></thead>
+            <tbody>
+              <tr><td>A, B, C, D</td><td>7, 1, 2, 6</td><td>Q0, Q1, Q2, Q3</td></tr>
+              <tr><td>a, b, c, d, e, f, g</td><td>13, 12, 11, 10, 9, 15, 14</td><td>Segments, each through 220 Ω</td></tr>
+              <tr><td>LT′, BI′/RBO′, RBI′</td><td>3, 4, 5</td><td>+5 V</td></tr>
+              <tr><td>VCC, GND</td><td>16, 8</td><td>+5 V, GND</td></tr>
+            </tbody>
+          </table>
+          <p class="note">A is the least significant bit. Valid for counts 0 to 9 only. See <a href="#display-wiring">Display wiring</a>.</p>
+        </div>
+      </div>
+    </section>
+
     <footer class="slide-footer" aria-label="Slide controls">
       <button class="button secondary" id="prev-slide">Previous</button>
-      <div class="progress"><span id="slide-count" aria-live="polite">1 / 26</span><progress id="slide-progress" max="26" value="1" aria-label="Deck progress"></progress></div>
+      <div class="progress"><span id="slide-count" aria-live="polite">1 / 35</span><progress id="slide-progress" max="35" value="1" aria-label="Deck progress"></progress></div>
       <button class="button primary" id="next-slide">Next</button>
     </footer>
   </main>

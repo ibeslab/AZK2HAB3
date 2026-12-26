@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="990" viewBox="0 0 1500 990" role="img" aria-labelledby="ti de" font-family="DejaVu Sans, Verdana, Geneva, sans-serif"><title id="ti">Decimal 7-segment display driven by a 74LS47</title><desc id="de">Counter outputs Q0 to Q3 drive 74LS47 pins 7, 1, 2 and 6. Pins 3, 4 and 5 are tied to five volts. Outputs a to g on pins 13, 12, 11, 10, 9, 15 and 14 each drive one segment of a common-anode display through 220 ohms.</desc><rect width="1500" height="990" fill="#fff"/><text x="64" y="46" fill="#15539a" font-size="16" font-weight="700" text-anchor="start">AZK2HAB3 · TEKNIK DIGITAL · DISPLAY</text>
+<text x="63" y="104" fill="#182c42" font-size="42" font-weight="700" text-anchor="start">Decimal 7-segment display</text>
+<text x="65" y="143" fill="#4a5f73" font-size="19" font-weight="400" text-anchor="start">74LS47 BCD decoder · Common-anode display · Input from either 4-bit counter</text>
+<text x="65" y="180" fill="#a82436" font-size="15" font-weight="700" text-anchor="start">REGULATED 5 V SUPPLY · +5 V</text>
+<path d="M62 195H1436" fill="none" stroke="#a82436" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="56" cy="195" r="5" fill="#fff" stroke="#a82436" stroke-width="2.5"/>
+<path d="M62 850H1436" fill="none" stroke="#182c42" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="56" cy="850" r="5" fill="#fff" stroke="#182c42" stroke-width="2.5"/>
+<text x="65" y="875" fill="#182c42" font-size="15" font-weight="700" text-anchor="start">5 V SUPPLY RETURN · GND</text>
+<rect x="560" y="260" width="270" height="500" rx="12" fill="#f0f5fa" stroke="#aebfcd" stroke-width="2"/>
+<text x="695" y="296" fill="#182c42" font-size="23" font-weight="700" text-anchor="middle">U5 · 74LS47</text>
+<text x="695" y="320" fill="#4a5f73" font-size="14" font-weight="400" text-anchor="middle">BCD to 7-segment</text>
+<text x="64" y="300" fill="#182c42" font-size="18" font-weight="700" text-anchor="start">From the counter</text>
+<text x="64" y="324" fill="#4a5f73" font-size="14" font-weight="400" text-anchor="start">Q outputs. Keep the counter LEDs.</text>
+<text x="64" y="362" fill="#4a5f73" font-size="14" font-weight="700" text-anchor="start">Bit</text>
+<text x="140" y="362" fill="#4a5f73" font-size="14" font-weight="700" text-anchor="start">Task 2</text>
+<text x="290" y="362" fill="#4a5f73" font-size="14" font-weight="700" text-anchor="start">Task 3</text>
+<text x="64" y="406" fill="#0d6b50" font-size="18" font-weight="700" text-anchor="start">Q0</text>
+<text x="140" y="406" fill="#182c42" font-size="16" font-weight="400" text-anchor="start">U2 p5</text>
+<text x="290" y="406" fill="#182c42" font-size="16" font-weight="400" text-anchor="start">U1 p15</text>
+<path d="M380 400H560" fill="none" stroke="#0d6b50" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="380" cy="400" r="5" fill="#fff" stroke="#0d6b50" stroke-width="2.5"/>
+<text x="576" y="406" fill="#0d6b50" font-size="17" font-weight="700" text-anchor="start">7&#160;&#160;A</text>
+<text x="64" y="456" fill="#0d6b50" font-size="18" font-weight="700" text-anchor="start">Q1</text>
+<text x="140" y="456" fill="#182c42" font-size="16" font-weight="400" text-anchor="start">U2 p9</text>
+<text x="290" y="456" fill="#182c42" font-size="16" font-weight="400" text-anchor="start">U1 p11</text>
+<path d="M380 450H560" fill="none" stroke="#0d6b50" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="380" cy="450" r="5" fill="#fff" stroke="#0d6b50" stroke-width="2.5"/>
+<text x="576" y="456" fill="#0d6b50" font-size="17" font-weight="700" text-anchor="start">1&#160;&#160;B</text>
+<text x="64" y="506" fill="#0d6b50" font-size="18" font-weight="700" text-anchor="start">Q2</text>
+<text x="140" y="506" fill="#182c42" font-size="16" font-weight="400" text-anchor="start">U3 p5</text>
+<text x="290" y="506" fill="#182c42" font-size="16" font-weight="400" text-anchor="start">U2 p15</text>
+<path d="M380 500H560" fill="none" stroke="#0d6b50" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="380" cy="500" r="5" fill="#fff" stroke="#0d6b50" stroke-width="2.5"/>
+<text x="576" y="506" fill="#0d6b50" font-size="17" font-weight="700" text-anchor="start">2&#160;&#160;C</text>
+<text x="64" y="556" fill="#0d6b50" font-size="18" font-weight="700" text-anchor="start">Q3</text>
+<text x="140" y="556" fill="#182c42" font-size="16" font-weight="400" text-anchor="start">U3 p9</text>
+<text x="290" y="556" fill="#182c42" font-size="16" font-weight="400" text-anchor="start">U2 p11</text>
+<path d="M380 550H560" fill="none" stroke="#0d6b50" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="380" cy="550" r="5" fill="#fff" stroke="#0d6b50" stroke-width="2.5"/>
+<text x="576" y="556" fill="#0d6b50" font-size="17" font-weight="700" text-anchor="start">6&#160;&#160;D</text>
+<text x="64" y="592" fill="#4a5f73" font-size="14" font-weight="400" text-anchor="start">Q0 is the least significant bit.</text>
+<text x="64" y="614" fill="#4a5f73" font-size="14" font-weight="400" text-anchor="start">Use one counter at a time.</text>
+<path d="M576 590H814" fill="none" stroke="#b9c2cb" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="576" y="618" fill="#a82436" font-size="15" font-weight="700" text-anchor="start">Pins tied to +5 V</text>
+<text x="576" y="646" fill="#182c42" font-size="16" font-weight="400" text-anchor="start">LT′&#160;&#160;3</text>
+<text x="576" y="672" fill="#182c42" font-size="16" font-weight="400" text-anchor="start">BI′/RBO′&#160;&#160;4</text>
+<text x="576" y="698" fill="#182c42" font-size="16" font-weight="400" text-anchor="start">RBI′&#160;&#160;5</text>
+<text x="576" y="736" fill="#4a5f73" font-size="14" font-weight="400" text-anchor="start">Outputs are active LOW</text>
+<rect x="1090" y="260" width="346" height="500" rx="12" fill="#f0f5fa" stroke="#aebfcd" stroke-width="2"/>
+<text x="814" y="356" fill="#7a378b" font-size="17" font-weight="700" text-anchor="end">a&#160;&#160;13</text>
+<path d="M830 350H1090" fill="none" stroke="#7a378b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="933.0" y="343.0" width="54" height="14" rx="2" fill="#fff" stroke="#7a378b" stroke-width="2"/>
+<text x="1106" y="356" fill="#7a378b" font-size="17" font-weight="700" text-anchor="start">a</text>
+<text x="814" y="392" fill="#7a378b" font-size="17" font-weight="700" text-anchor="end">b&#160;&#160;12</text>
+<path d="M830 386H1090" fill="none" stroke="#7a378b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="933.0" y="379.0" width="54" height="14" rx="2" fill="#fff" stroke="#7a378b" stroke-width="2"/>
+<text x="1106" y="392" fill="#7a378b" font-size="17" font-weight="700" text-anchor="start">b</text>
+<text x="814" y="428" fill="#7a378b" font-size="17" font-weight="700" text-anchor="end">c&#160;&#160;11</text>
+<path d="M830 422H1090" fill="none" stroke="#7a378b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="933.0" y="415.0" width="54" height="14" rx="2" fill="#fff" stroke="#7a378b" stroke-width="2"/>
+<text x="1106" y="428" fill="#7a378b" font-size="17" font-weight="700" text-anchor="start">c</text>
+<text x="814" y="464" fill="#7a378b" font-size="17" font-weight="700" text-anchor="end">d&#160;&#160;10</text>
+<path d="M830 458H1090" fill="none" stroke="#7a378b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="933.0" y="451.0" width="54" height="14" rx="2" fill="#fff" stroke="#7a378b" stroke-width="2"/>
+<text x="1106" y="464" fill="#7a378b" font-size="17" font-weight="700" text-anchor="start">d</text>
+<text x="814" y="500" fill="#7a378b" font-size="17" font-weight="700" text-anchor="end">e&#160;&#160;9</text>
+<path d="M830 494H1090" fill="none" stroke="#7a378b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="933.0" y="487.0" width="54" height="14" rx="2" fill="#fff" stroke="#7a378b" stroke-width="2"/>
+<text x="1106" y="500" fill="#7a378b" font-size="17" font-weight="700" text-anchor="start">e</text>
+<text x="814" y="536" fill="#7a378b" font-size="17" font-weight="700" text-anchor="end">f&#160;&#160;15</text>
+<path d="M830 530H1090" fill="none" stroke="#7a378b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="933.0" y="523.0" width="54" height="14" rx="2" fill="#fff" stroke="#7a378b" stroke-width="2"/>
+<text x="1106" y="536" fill="#7a378b" font-size="17" font-weight="700" text-anchor="start">f</text>
+<text x="814" y="572" fill="#7a378b" font-size="17" font-weight="700" text-anchor="end">g&#160;&#160;14</text>
+<path d="M830 566H1090" fill="none" stroke="#7a378b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="933.0" y="559.0" width="54" height="14" rx="2" fill="#fff" stroke="#7a378b" stroke-width="2"/>
+<text x="1106" y="572" fill="#7a378b" font-size="17" font-weight="700" text-anchor="start">g</text>
+<text x="960" y="326" fill="#7a378b" font-size="16" font-weight="700" text-anchor="middle">7 × 220 Ω</text>
+<text x="1263" y="296" fill="#182c42" font-size="19" font-weight="700" text-anchor="middle">Common-anode display</text>
+<polygon points="1214.88,385 1226.88,373.0 1293.1200000000001,373.0 1305.1200000000001,385 1293.1200000000001,397.0 1226.88,397.0" fill="#d23b2a"/>
+<polygon points="1214.88,505 1226.88,493.0 1293.1200000000001,493.0 1305.1200000000001,505 1293.1200000000001,517.0 1226.88,517.0" fill="#d23b2a"/>
+<polygon points="1214.88,625 1226.88,613.0 1293.1200000000001,613.0 1305.1200000000001,625 1293.1200000000001,637.0 1226.88,637.0" fill="#d23b2a"/>
+<polygon points="1200,399.88 1212.0,411.88 1212.0,478.12 1200,490.12 1188.0,478.12 1188.0,411.88" fill="#d23b2a"/>
+<polygon points="1320,399.88 1332.0,411.88 1332.0,478.12 1320,490.12 1308.0,478.12 1308.0,411.88" fill="#d23b2a"/>
+<polygon points="1200,519.88 1212.0,531.88 1212.0,598.12 1200,610.12 1188.0,598.12 1188.0,531.88" fill="#d23b2a"/>
+<polygon points="1320,519.88 1332.0,531.88 1332.0,598.12 1320,610.12 1308.0,598.12 1308.0,531.88" fill="#d23b2a"/>
+<text x="1260" y="391" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">a</text>
+<text x="1320" y="451" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">b</text>
+<text x="1320" y="571" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">c</text>
+<text x="1260" y="631" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">d</text>
+<text x="1200" y="571" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">e</text>
+<text x="1200" y="451" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">f</text>
+<text x="1260" y="511" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">g</text>
+<circle cx="1362" cy="625" r="9" fill="#d8dde2"/>
+<text x="1378" y="631" fill="#4a5f73" font-size="13" font-weight="400" text-anchor="start">DP</text>
+<path d="M1404 195V260" fill="none" stroke="#a82436" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1404" cy="195" r="4.6" fill="#a82436"/>
+<text x="1392" y="240" fill="#a82436" font-size="14" font-weight="700" text-anchor="end">Common anode → +5 V</text>
+<text x="1263" y="690" fill="#4a5f73" font-size="14" font-weight="400" text-anchor="middle">Match wires by segment letter.</text>
+<text x="1263" y="712" fill="#4a5f73" font-size="14" font-weight="400" text-anchor="middle">Pin numbers depend on the display.</text>
+<text x="1263" y="734" fill="#4a5f73" font-size="14" font-weight="400" text-anchor="middle">DP is not used.</text>
+<path d="M695 195V260" fill="none" stroke="#a82436" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="695" cy="195" r="4.6" fill="#a82436"/>
+<text x="707" y="240" fill="#a82436" font-size="15" font-weight="700" text-anchor="start">p16</text>
+<path d="M695 760V850" fill="none" stroke="#182c42" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="695" cy="850" r="4.6" fill="#182c42"/>
+<text x="707" y="790" fill="#182c42" font-size="15" font-weight="700" text-anchor="start">p8</text>
+<path d="M900 700V850" fill="none" stroke="#182c42" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="900" cy="850" r="4.6" fill="#182c42"/>
+<path d="M885 688h30M885 700h30" fill="none" stroke="#182c42" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="900" cy="650" r="5" fill="#fff" stroke="#a82436" stroke-width="2.5"/>
+<path d="M900 655V688" fill="none" stroke="#a82436" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="916" y="655" fill="#a82436" font-size="14" font-weight="700" text-anchor="start">+5 V</text>
+<text x="924" y="699" fill="#182c42" font-size="15" font-weight="400" text-anchor="start">100 nF</text>
+<text x="924" y="719" fill="#4a5f73" font-size="14" font-weight="400" text-anchor="start">at p16 and p8</text>
+<path d="M65 902H1436" fill="none" stroke="#b9c2cb" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="65" y="934" fill="#a82436" font-size="18" font-weight="700" text-anchor="start">Valid for counts 0 to 9 only.</text>
+<text x="65" y="962" fill="#4a5f73" font-size="15" font-weight="400" text-anchor="start">The 74LS47 is a decimal decoder. Counts 10 to 14 show shapes that are not digits, and 15 is blank. The counter itself is still correct.</text></svg>

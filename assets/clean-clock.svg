@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">Debounced clock: pushbutton, RC filter and Schmitt-trigger inverters</title>
+  <desc id="desc">A 47 kilohm resistor connects five volts to node N. A 94 nanofarad capacitor and a normally open pushbutton connect N to ground. The pushbutton has an optional 100 ohm series resistor. Node N feeds pin 11 of a 74HC14 Schmitt-trigger inverter. Pin 10 is CLK and is high while the button is pressed. Pin 10 feeds pin 5 of a second inverter. Pin 6 is CLK prime and is low while the button is pressed.</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,sans-serif;fill:#10293e}
+      .head{font-weight:760;font-size:23px}.label{font-weight:700;font-size:17px}.small{font-size:15px}.muted{fill:#486071}.center{text-anchor:middle}
+      .wire,.guide{fill:none;stroke-linecap:round;stroke-linejoin:round}.wire{stroke:#19394f;stroke-width:3}.guide{stroke:#7f98a6;stroke-width:1.6;stroke-dasharray:6 6}
+      .green{fill:#006b61}.blue{fill:#2458ac}.purple{fill:#824092}.orange{fill:#a34c00}
+    </style>
+  </defs>
+  <rect width="1200" height="420" rx="18" fill="#fff"/>
+  <text class="head" x="38" y="44">Debounced clock</text>
+  <text class="small muted" x="38" y="68">Pushbutton · RC filter · Schmitt-trigger inverters</text>
+
+  <!-- supply, resistor, node N -->
+  <text class="label center" x="320" y="104">+5 V</text>
+  <path class="wire" d="M320 114v24m0 44v38"/>
+  <rect x="310" y="138" width="20" height="44" rx="2" fill="#fff" stroke="#19394f" stroke-width="2"/>
+  <text class="small" x="342" y="166">R · 47 kΩ</text>
+  <circle cx="320" cy="220" r="5.5" fill="#19394f"/>
+  <text class="label green" x="338" y="212">N · RC node</text>
+
+  <!-- node N to inverter 1 -->
+  <path class="wire" d="M320 220H548"/>
+
+  <!-- capacitor to ground -->
+  <path class="wire" d="M320 220v54m0 22v39"/>
+  <path class="wire" d="M300 274h40M300 296h40"/>
+  <text class="small" x="352" y="290">C · 94 nF</text>
+  <text class="small muted" x="352" y="310">47 nF ∥ 47 nF, or 100 nF</text>
+
+  <!-- pushbutton on the left -->
+  <path class="wire" d="M320 220H132v26"/>
+  <path class="wire" d="M132 246l-20 28m20 6v-6"/>
+  <path class="wire" d="M132 280v22"/>
+  <rect x="122" y="302" width="20" height="40" rx="2" fill="#fff" stroke="#19394f" stroke-width="2" stroke-dasharray="5 4"/>
+  <path class="wire" d="M132 342v29"/>
+  <text class="small center" x="132" y="196">Clock button</text>
+  <text class="small muted center" x="132" y="214">normally open</text>
+  <text class="small" x="152" y="327">optional 100 Ω</text>
+  <text class="small muted" x="152" y="347">limits discharge spike</text>
+
+  <!-- ground rail -->
+  <path class="wire" d="M132 371H320v-36M320 335v36"/>
+  <path class="wire" d="M300 371h40m-32 8h24m-16 8h8"/>
+  <text class="small muted" x="352" y="388">GND</text>
+
+  <!-- U5 enclosure -->
+  <rect x="488" y="124" width="600" height="164" rx="14" fill="#f7fafb" stroke="#7f98a6" stroke-width="1.6" stroke-dasharray="7 6"/>
+  <text class="label" x="508" y="150">U5 · 74HC14 · two of six gates</text>
+
+  <!-- inverter 1 -->
+  <path class="wire" d="M548 188v64l56-32z"/>
+  <circle cx="609.5" cy="220" r="5.5" fill="#fff" stroke="#19394f" stroke-width="3"/>
+  <path d="M556 225h8l6-11h7m-15 0h8l4 11h8" fill="none" stroke="#19394f" stroke-width="1.6"/>
+  <path class="wire" d="M615 220H790"/>
+  <text class="small center" x="520" y="244">p11</text>
+  <text class="small center" x="636" y="244">p10</text>
+
+  <!-- CLK node -->
+  <circle cx="700" cy="220" r="5.5" fill="#2458ac"/>
+  <path class="wire" d="M700 220V190" stroke="#2458ac"/>
+  <text class="label blue center" x="700" y="178">CLK</text>
+  <text class="small blue center" x="700" y="266">HIGH while pressed</text>
+
+  <!-- inverter 2 -->
+  <path class="wire" d="M790 188v64l56-32z"/>
+  <circle cx="851.5" cy="220" r="5.5" fill="#fff" stroke="#19394f" stroke-width="3"/>
+  <path d="M798 225h8l6-11h7m-15 0h8l4 11h8" fill="none" stroke="#19394f" stroke-width="1.6"/>
+  <path class="wire" d="M857 220H1150"/>
+  <text class="small center" x="762" y="244">p5</text>
+  <text class="small center" x="878" y="244">p6</text>
+  <text class="label purple" x="944" y="190">CLK′</text>
+  <text class="small purple" x="944" y="266">LOW while pressed</text>
+
+</svg>

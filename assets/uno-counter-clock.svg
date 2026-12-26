@@ -22,5 +22,5 @@
   <text x="803" y="228" class="label gnd">GND rail</text>
   <text x="540" y="205" class="label gnd center">GND jumper is required</text>
   <text x="540" y="255" class="small gnd center">Both boards need the same 0 V reference.</text>
-  <text x="540" y="321" class="small center">Disconnect the JK clock output before connecting D8.</text>
+  <text x="540" y="321" class="small center">Disconnect the pushbutton clock before connecting D8.</text>
 </svg>
