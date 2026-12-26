@@ -5,7 +5,7 @@ Breadboard laboratory exercises on a **master–slave JK flip-flop** and a **4-b
 
 ## Lab slides
 
-__URL: https://auralius.github.io/AZK2HAB3/__
+__URL: https://ibeslab.github.io/AZK2HAB3/__
 
 ## Task 1 · Master–slave JK flip-flop
 
